@@ -1,0 +1,16 @@
+version: "3.8"
+services:
+  db:
+    image: postgres:16
+    container_name: wellalign_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: wellalign
+      POSTGRES_DB: wellalign_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./WellAlign_Backend/init_db:/docker-entrypoint-initdb.d
+      - postgres_data:/var/lib/postgresql/data
+volumes:
+  postgres_data:
